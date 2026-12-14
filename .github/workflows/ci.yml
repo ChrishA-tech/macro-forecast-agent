@@ -18,3 +18,30 @@ jobs:
         run: python -m macroagent.eval_gate
       - name: CLI demo on real data (if synced)
         run: if [ -f vendor_data/uk-cpi-forecasting/data/uk_macro_monthly.csv ]; then python -m macroagent --demo --no-llm; fi
+
+  deliver:
+    name: Package checked source
+    needs: [test]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Archive the exact revision and record its checksum
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          git archive --format=tar.gz --prefix=macro-forecast-agent/ -o "$RUNNER_TEMP/release/macro-forecast-agent.tar.gz" "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/release"
+          sha256sum macro-forecast-agent.tar.gz > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macro-forecast-agent-${{ github.sha }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
