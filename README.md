@@ -141,7 +141,7 @@ python -m macroagent "What happens to UK inflation if oil rises 20%?"
 ANTHROPIC_API_KEY=... python -m macroagent "..."   # Claude routing + answers (grounding-checked)
 streamlit run app/chat.py                       # chat UI (MACROAGENT_DEMO=1 for synthetic data)
 uvicorn macroagent.api:app                      # POST /ask
-python -m pytest -q                             # 25 tests on synthetic data, no API key needed
+python -m pytest -q                             # 40 tests on synthetic data, no API key needed
 ```
 
 ## Design notes
