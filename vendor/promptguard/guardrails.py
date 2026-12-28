@@ -51,7 +51,7 @@ INJECTION_RULES: List[Tuple[str, str, float]] = [
 ]
 _COMPILED = [(n, re.compile(p, re.IGNORECASE | re.DOTALL), w) for n, p, w in INJECTION_RULES]
 
-_ZERO_WIDTH = re.compile(r"[​-‏‪-‮⁠-⁤﻿]")
+_ZERO_WIDTH = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
 _CONTROL = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]")
 _HOMOGLYPHS = str.maketrans({
     "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s",
